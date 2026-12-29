@@ -1,1 +1,24 @@
-{"name":"Urban FieldLab","short_name":"FieldLab","start_url":"./","display":"standalone","background_color":"#0b1220","theme_color":"#101a2b","description":"Offline-first observational field data capture for the Urban Human–Technology Interaction Study."}
+{
+  "name": "Urban FieldLab — Urban Human–Technology Interaction Study",
+  "short_name": "Urban FieldLab",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09111f",
+  "theme_color": "#101a2b",
+  "description": "Offline-first, privacy-conscious research fieldwork application.",
+  "scope": "./",
+  "orientation": "any",
+  "categories": [
+    "education",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
