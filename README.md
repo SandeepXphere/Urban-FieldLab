@@ -37,7 +37,10 @@ The APK is a debug build for testing, not a signed Play Store release.
 ## Data storage and durability
 The current implementation uses IndexedDB local storage in the PWA and Capacitor WebView. It persists across ordinary app restarts but is **not permanent storage**. Clearing browser/app data, uninstalling the app, device loss, or storage failure can destroy local records. The app requests persistent browser storage where supported, but the browser may deny it. Export and verify encrypted backups regularly.
 
-Cloud sync is not enabled. The research protocol specifies no personal cloud upload by default. Multi-device sync requires an institution-approved backend, authentication, access controls, encryption, retention rules, and a reviewed data-management plan. Do not put research data in personal cloud storage.
+### Supabase foundation (configured; record sync locked)
+A Supabase project named **Urban-FieldLab** is provisioned in the Mumbai region. The database contains five tables: `ufl_observations`, `ufl_sessions`, `ufl_sites`, `ufl_settings`, and `ufl_audit`. Row-level security is enabled on every table; policies restrict access to rows whose `user_id` matches the authenticated account. The app includes Supabase account sign-in/sign-up and connection-check controls and uses only the public publishable key.
+
+**Important:** automatic upload and multi-device record synchronisation are not enabled. The research protocol specifies no personal cloud upload by default. Keep real study records local until the faculty/institution confirms the ethics determination, venue/operator permissions, approved backend, data-management plan, access/retention rules and security review. After approval, implement and test a deliberate sync queue, conflict handling, deletion propagation and restore workflow before enabling uploads. Do not put research data in a personal cloud project without institutional authorisation.
 
 ## Study safeguards
 This is a software instrument prototype, not ethics approval, site permission, or proof that the instrument is validated. Obtain the appropriate institutional ethics determination and written venue/operator permission. Have a faculty supervisor review the sampling plan and codebook, and complete a pilot plus backup/restore testing before formal data collection.
