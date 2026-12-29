@@ -1,39 +1,52 @@
 # Urban FieldLab
 
-Offline-first field recorder for the **Urban Human–Technology Interaction Study**.
+**Urban Human–Technology Interaction Study**  
+Offline-first, privacy-conscious fieldwork application for approved observational research.
 
-## Deploy the website
-1. Open **Settings → Pages** in this repository.
-2. Set the source to **GitHub Actions**.
-3. The Pages workflow publishes the PWA at: https://sandeepxphere.github.io/Urban-FieldLab/
-4. On Android Chrome, open the published site and use **Install app** / **Add to Home screen**.
+## Live application
+- Website / installable PWA: https://sandeepxphere.github.io/Urban-FieldLab/
+- Repository: https://github.com/SandeepXphere/Urban-FieldLab
 
-## Build the Android APK
-1. Open **Actions → Build Android APK**.
-2. Choose **Run workflow** on `main`.
-3. Download the `Urban-FieldLab-debug-APK` artifact from the successful run.
+## Main modules
+- **Home dashboard:** local counts, active session, storage and privacy reminders.
+- **Session setup:** study round, transport/public setting, site, zone, sampling method, interval, observer code, permission and safety gates.
+- **Site register:** site codes, mode/zone, permission authority/reference, validity dates and status. Sessions are blocked unless the site is currently approved, dates are valid, and mode/zone match.
+- **Observation capture:** all 32 input fields from the workbook v1.1 plus 17 derived/QC columns (49 total).
+- **Session register:** full session-log schema, duration, eligible/selected/saved counts, unclear events and protocol deviations.
+- **Records and audit:** search, round filter, edit with required reason, deletion with required reason, audit events and undo-last-created-record.
+- **Dashboard:** descriptive domain prevalence, denominators, unclear/missing values and mode summaries.
+- **Study tools:** sample-size planning estimate and locally saved fieldwork readiness checklist.
+- **Export and backup:** observation/session/audit CSV, JSON export, AES-GCM encrypted backup and merge restore.
+- **Codebook and safeguards:** observational rules and study privacy limitations.
+- **Offline PWA:** service-worker shell cache, IndexedDB storage and installable app metadata.
 
-## Current v2 implementation
-- IndexedDB local database for observations, sessions and audit entries (shared code path in PWA and Capacitor Android WebView).
-- Full 49-column observation register structure from workbook v1.1: 32 capture fields and 17 derived/QC fields.
-- T0/T1/T2 rounds, mode and observation-context dropdowns, session inheritance and permission/safety gate.
-- Derived domain flags, pairwise/triple/all-four combinations, domain count and record QC.
-- Session completion, review, edit/delete with reason, audit log and undo-last-created-record.
-- Descriptive dashboard, observation/session/audit CSV export and JSON export.
-- Password-encrypted AES-GCM backup and merge restore using PBKDF2-SHA256.
-- Offline app shell with network-first HTML updates and old-cache cleanup.
+## Install
+### Android website app (PWA)
+1. Open the live website in Chrome on Android.
+2. Use the browser menu → **Install app** or **Add to Home screen**.
+3. Reopen the installed app while online once so the latest application shell is cached.
 
-## Storage and durability
-The app stores records locally in the browser/WebView IndexedDB database. It does **not** upload records to a cloud service. The app requests persistent browser storage where supported, but the browser/OS can deny the request. Clearing site data, uninstalling the app, device loss or storage failure can still destroy local records. Create encrypted backups frequently and store them in institution-approved secure storage. A backup password cannot be recovered.
+### Android APK
+1. Open [GitHub Actions](https://github.com/SandeepXphere/Urban-FieldLab/actions).
+2. Select **Build Android APK**.
+3. Open the latest successful run and download **Urban-FieldLab-debug-APK** from Artifacts.
+4. Install the debug APK on your Android device. Android may ask you to allow installation from that source.
 
-Cloud sync is intentionally not enabled by default because the study protocol specifies no personal cloud upload by default. Multi-device sync requires an institution-approved backend, authentication, access controls, encryption, retention policy and a reviewed data-management plan.
+The APK is a debug build for testing, not a signed Play Store release.
 
-## Research safeguards and limitations
-This software is an instrument prototype, not ethics approval, site permission or a validated research tool. Obtain the appropriate institutional ethics determination and transport-operator/venue permissions. Have a faculty mentor review the codebook and sampling workflow; run a pilot; test offline recovery, backup restore and workbook export equivalence before formal collection.
+## Data storage and durability
+The current implementation uses IndexedDB local storage in the PWA and Capacitor WebView. It persists across ordinary app restarts but is **not permanent storage**. Clearing browser/app data, uninstalling the app, device loss, or storage failure can destroy local records. The app requests persistent browser storage where supported, but the browser may deny it. Export and verify encrypted backups regularly.
 
-No names, photos, audio/video, GPS, contact list, Bluetooth scanning, face recognition, screen content, conversations or individual tracking are collected. T0/T1/T2 are repeated cross-sectional rounds, not longitudinal tracking of individuals. Observations are events, not guaranteed unique people. Associations do not establish causation or physiological effects.
+Cloud sync is not enabled. The research protocol specifies no personal cloud upload by default. Multi-device sync requires an institution-approved backend, authentication, access controls, encryption, retention rules, and a reviewed data-management plan. Do not put research data in personal cloud storage.
 
-## Versions
-- App: 2.0 prototype
-- Protocol: v1.0
-- Companion workbook: v1.1
+## Study safeguards
+This is a software instrument prototype, not ethics approval, site permission, or proof that the instrument is validated. Obtain the appropriate institutional ethics determination and written venue/operator permission. Have a faculty supervisor review the sampling plan and codebook, and complete a pilot plus backup/restore testing before formal data collection.
+
+Do not collect names, faces, photographs, audio/video, GPS, phone-screen content, conversations, contact lists, Bluetooth scans, advertising identifiers, or individual tracking data. T0/T1/T2 are repeated cross-sectional rounds, not longitudinal tracking. Each row is one selected observation occasion; records do not guarantee unique people. Do not infer health, physiology, motives, income, identity or other personal traits. Associations do not establish causation.
+
+## Technical notes
+- Database schema v2 includes observations, sessions, audit, metadata, site register and checklist settings.
+- Existing v2 local data are retained when the IndexedDB database upgrades.
+- CSV files are spreadsheet-compatible; encrypted backup uses AES-GCM with PBKDF2-SHA256 key derivation.
+- Backup passwords cannot be recovered.
+- The Android workflow builds a debug APK through GitHub Actions.
